@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+
+{% block title %}
+Find a Doctor | AI HealthCare HelpDesk
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="mb-4">
+
+        <h1 class="fw-bold">
+            <i class="fa-solid fa-user-doctor text-success"></i>
+            Find a Doctor
+        </h1>
+
+        <p class="text-muted">
+            Find healthcare professionals and choose the right doctor
+            for your healthcare needs.
+        </p>
+
+    </div>
+
+
+    <div class="row g-4">
+
+        {% for doctor in doctors %}
+
+        <div class="col-lg-6">
+
+            <div class="card border-0 shadow-sm h-100">
+
+                <div class="card-body p-4">
+
+                    <div class="d-flex gap-3">
+
+                        <div
+                            class="bg-success text-white rounded-circle
+                                   d-flex align-items-center
+                                   justify-content-center"
+                            style="width:70px;height:70px;font-size:28px;"
+                        >
+                            <i class="fa-solid fa-user-doctor"></i>
+                        </div>
+
+
+                        <div>
+
+                            <h3 class="fw-bold mb-1">
+                                {{ doctor["fullname"] }}
+                            </h3>
+
+                            <p class="text-success fw-semibold mb-2">
+                                {{ doctor["specialization"] }}
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <hr>
+
+
+                    <p>
+                        <i class="fa-solid fa-graduation-cap text-success"></i>
+                        {{ doctor["qualification"] }}
+                    </p>
+
+                    <p>
+                        <i class="fa-solid fa-briefcase text-success"></i>
+                        {{ doctor["experience"] }} years experience
+                    </p>
+
+                    <p>
+                        <i class="fa-solid fa-hospital text-success"></i>
+                        {{ doctor["hospital"] }}
+                    </p>
+
+
+                    <p class="text-muted">
+                        {{ doctor["bio"] }}
+                    </p>
+
+
+                    <a
+                        href="{{ url_for('doctor_profile',
+                                         doctor_id=doctor['id']) }}"
+                        class="btn btn-success"
+                    >
+                        View Profile
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% else %}
+
+        <div class="col-12 text-center">
+
+            <h4>No doctors available</h4>
+
+            <p class="text-muted">
+                No doctors have been added yet.
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

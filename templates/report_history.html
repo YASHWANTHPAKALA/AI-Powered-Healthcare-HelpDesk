@@ -1,0 +1,257 @@
+{% extends "base.html" %}
+
+{% block title %}
+Report History | AI HealthCare HelpDesk
+{% endblock %}
+
+
+{% block css %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/report_history.css') }}">
+{% endblock %}
+
+
+{% block content %}
+
+<div class="report-history-page">
+
+    <!-- =========================
+         PAGE HEADER
+    ========================== -->
+
+    <div class="history-header">
+
+        <div class="history-title-section">
+
+            <div class="history-icon">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+            </div>
+
+            <div>
+
+                <span class="history-badge">
+                    <i class="fa-solid fa-folder-open"></i>
+                    YOUR REPORTS
+                </span>
+
+                <h1>
+                    Report <span>History</span>
+                </h1>
+
+                <p>
+                    View and access your previously analyzed
+                    laboratory reports and AI health insights.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <a href="{{ url_for('report_analyzer') }}"
+           class="upload-new-report-btn">
+
+            <i class="fa-solid fa-cloud-arrow-up"></i>
+
+            Upload New Report
+
+        </a>
+
+    </div>
+
+
+    <!-- =========================
+         REPORT HISTORY CONTENT
+    ========================== -->
+
+    <div class="history-content">
+
+
+        <!-- =========================
+             SHOW SAVED REPORTS
+        ========================== -->
+
+        {% if reports %}
+
+            <div class="reports-list">
+
+                {% for report in reports %}
+
+                    <!-- REPORT CARD -->
+                    <div class="report-history-card">
+
+
+                        <!-- =========================
+                             REPORT HEADER
+                        ========================== -->
+
+                        <div class="report-card-top">
+
+
+                            <!-- FILE ICON -->
+
+                            <div class="report-file-icon">
+
+                                <i class="fa-solid fa-file-medical"></i>
+
+                            </div>
+
+
+                            <!-- REPORT DETAILS -->
+
+                            <div class="report-details">
+
+                                <h3>
+                                    {{ report["report_name"] }}
+                                </h3>
+
+
+                                <p class="report-date">
+
+                                    <i class="fa-solid fa-calendar"></i>
+
+                                    Analyzed on
+                                    {{ report["report_date"] }}
+
+                                </p>
+
+                            </div>
+
+
+                            <!-- REPORT STATUS -->
+
+                            <div class="report-status">
+
+                                <i class="fa-solid fa-circle-check"></i>
+
+                                Analyzed
+
+                            </div>
+
+
+                        </div>
+
+
+                        <!-- =========================
+                             AI ANALYSIS PREVIEW
+                        ========================== -->
+
+                        <div class="report-analysis-preview">
+
+
+                            <!-- ANALYSIS HEADER -->
+
+                            <div class="analysis-preview-header">
+
+                                <i class="fa-solid fa-robot"></i>
+
+                                <span>
+                                    AI Health Analysis
+                                </span>
+
+                            </div>
+
+
+                            <!-- ANALYSIS CONTENT -->
+
+                            <div class="analysis-preview-content">
+
+                                {{ report["analysis"] | truncate(300) }}
+
+                            </div>
+
+
+                        </div>
+
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+
+        <!-- =========================
+             EMPTY STATE
+        ========================== -->
+
+        {% else %}
+
+            <div class="empty-history-card">
+
+
+                <!-- EMPTY ICON -->
+
+                <div class="empty-history-icon">
+
+                    <i class="fa-solid fa-file-medical"></i>
+
+                </div>
+
+
+                <!-- EMPTY TITLE -->
+
+                <h2>
+                    No Reports Yet
+                </h2>
+
+
+                <!-- EMPTY DESCRIPTION -->
+
+                <p>
+                    You haven't analyzed any laboratory reports yet.
+                    Upload your first report and receive an easy-to-understand
+                    AI-powered explanation of your results.
+                </p>
+
+
+                <!-- UPLOAD BUTTON -->
+
+                <a href="{{ url_for('report_analyzer') }}"
+                   class="analyze-first-report-btn">
+
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+
+                    Analyze Your First Report
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </a>
+
+
+            </div>
+
+        {% endif %}
+
+
+        <!-- =========================
+             SECURITY INFO
+        ========================== -->
+
+        <div class="history-security-note">
+
+            <i class="fa-solid fa-shield-heart"></i>
+
+
+            <div>
+
+                <strong>
+                    Your privacy matters
+                </strong>
+
+
+                <span>
+                    Your laboratory reports and analysis history
+                    are handled securely.
+                </span>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</div>
+
+{% endblock %}

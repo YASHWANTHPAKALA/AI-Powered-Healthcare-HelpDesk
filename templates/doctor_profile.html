@@ -1,0 +1,229 @@
+{% extends "base.html" %}
+
+{% block title %}
+Doctor Profile | AI HealthCare HelpDesk
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <!-- =========================
+         BACK BUTTON
+    ========================== -->
+
+    {% if session.get("role") == "doctor" %}
+
+        <a href="{{ url_for('doctor_dashboard') }}"
+           class="btn btn-outline-secondary mb-4">
+
+            <i class="fa-solid fa-arrow-left"></i>
+
+            Back to Dashboard
+
+        </a>
+
+    {% else %}
+
+        <a href="{{ url_for('doctors') }}"
+           class="btn btn-outline-secondary mb-4">
+
+            <i class="fa-solid fa-arrow-left"></i>
+
+            Back to Doctors
+
+        </a>
+
+    {% endif %}
+
+
+    <!-- =========================
+         DOCTOR PROFILE
+    ========================== -->
+
+    <div class="card border-0 shadow-sm">
+
+        <div class="card-body p-5">
+
+            <!-- =========================
+                 DOCTOR HEADER
+            ========================== -->
+
+            <div class="row align-items-center">
+
+                <!-- DOCTOR ICON -->
+
+                <div class="col-md-3 text-center">
+
+                    <div
+                        class="rounded-circle bg-success text-white
+                               d-flex align-items-center
+                               justify-content-center mx-auto"
+                        style="width:120px;height:120px;font-size:50px;"
+                    >
+
+                        <i class="fa-solid fa-user-doctor"></i>
+
+                    </div>
+
+                </div>
+
+
+                <!-- DOCTOR INFORMATION -->
+
+                <div class="col-md-9">
+
+                    <span class="badge bg-success mb-2">
+
+                        {{ doctor["specialization"] }}
+
+                    </span>
+
+
+                    <h1 class="fw-bold">
+
+                        {{ doctor["fullname"] }}
+
+                    </h1>
+
+
+                    <p class="text-muted fs-5">
+
+                        {{ doctor["qualification"] }}
+
+                    </p>
+
+
+                    <p>
+
+                        <i class="fa-solid fa-briefcase text-success me-2"></i>
+
+                        <strong>Experience:</strong>
+
+                        {{ doctor["experience"] }} years
+
+                    </p>
+
+
+                    <p>
+
+                        <i class="fa-solid fa-hospital text-success me-2"></i>
+
+                        <strong>Hospital:</strong>
+
+                        {{ doctor["hospital"] }}
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <hr class="my-4">
+
+
+            <!-- =========================
+                 ABOUT DOCTOR
+            ========================== -->
+
+            <h3 class="fw-bold">
+
+                <i class="fa-solid fa-circle-info text-success me-2"></i>
+
+                About the Doctor
+
+            </h3>
+
+
+            <p class="text-muted">
+
+                {{ doctor["bio"] }}
+
+            </p>
+
+
+            <!-- =========================
+                 CONTACT
+            ========================== -->
+
+            <div class="mt-4">
+
+                <h4 class="fw-bold">
+
+                    <i class="fa-solid fa-address-book text-success me-2"></i>
+
+                    Contact
+
+                </h4>
+
+
+                <p>
+
+                    <i class="fa-solid fa-phone text-success me-2"></i>
+
+                    <strong>Phone:</strong>
+
+                    {{ doctor["phone"] }}
+
+                </p>
+
+            </div>
+
+
+            <!-- =========================
+                 DOCTOR MESSAGE
+            ========================== -->
+
+            {% if session.get("role") == "doctor" %}
+
+                <div class="alert alert-success mt-4">
+
+                    <i class="fa-solid fa-user-doctor me-2"></i>
+
+                    <strong>Professional Profile</strong>
+
+                    <br>
+
+                    This is your doctor profile.
+
+                </div>
+
+            {% endif %}
+
+
+            <!-- =========================
+                 BOOK APPOINTMENT
+                 PATIENTS ONLY
+            ========================== -->
+
+            {% if session.get("role") != "doctor" %}
+
+                <div class="mt-4">
+
+                    <a
+                        href="{{ url_for(
+                            'book_appointment',
+                            doctor_id=doctor['id']
+                        ) }}"
+                        class="btn btn-success btn-lg"
+                    >
+
+                        <i class="fa-solid fa-calendar-check me-2"></i>
+
+                        Book Appointment
+
+                    </a>
+
+                </div>
+
+            {% endif %}
+
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

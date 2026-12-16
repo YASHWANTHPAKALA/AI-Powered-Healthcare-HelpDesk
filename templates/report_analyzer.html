@@ -1,0 +1,728 @@
+{% extends "base.html" %}
+
+{% block title %}AI Lab Report Analyzer{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/report.css') }}">
+{% endblock %}
+
+
+{% block content %}
+
+<div class="report-page">
+
+
+    <!-- =========================================
+         HERO / UPLOAD SECTION
+    ========================================== -->
+
+    <section class="report-hero">
+
+
+        <!-- REPORT HISTORY BUTTON -->
+
+        <a href="{{ url_for('report_history') }}" class="report-history-btn">
+
+            <i class="fa-solid fa-clock-rotate-left"></i>
+
+            <span>Report History</span>
+
+        </a>
+
+
+        <!-- =========================================
+             LEFT INFORMATION SECTION
+        ========================================== -->
+
+        <div class="report-hero-content">
+
+
+            <!-- BADGE -->
+
+            <div class="report-badge">
+
+                <i class="fa-solid fa-shield-heart"></i>
+
+                <span>AI-POWERED REPORT ANALYSIS</span>
+
+            </div>
+
+
+            <!-- TITLE -->
+
+            <h1>
+
+                Understand Your
+
+                <span>Lab Reports</span>
+
+                with AI
+
+            </h1>
+
+
+            <!-- DESCRIPTION -->
+
+            <p class="report-description">
+
+                Upload your laboratory report and receive a simple,
+                easy-to-understand AI-powered explanation of your results.
+
+            </p>
+
+
+            <!-- FEATURES -->
+
+            <div class="report-features">
+
+
+                <!-- AI ANALYSIS -->
+
+                <div class="feature-item">
+
+                    <div class="feature-icon">
+
+                        <i class="fa-solid fa-brain"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h4>AI Analysis</h4>
+
+                        <p>
+                            Smart report interpretation
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SIMPLE EXPLANATION -->
+
+                <div class="feature-item">
+
+                    <div class="feature-icon">
+
+                        <i class="fa-solid fa-language"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h4>Simple Explanation</h4>
+
+                        <p>
+                            Easy-to-understand insights
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PRIVATE AND SECURE -->
+
+                <div class="feature-item">
+
+                    <div class="feature-icon">
+
+                        <i class="fa-solid fa-lock"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h4>Private & Secure</h4>
+
+                        <p>
+                            Your report stays protected
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+        <!-- =========================================
+             RIGHT UPLOAD SECTION
+        ========================================== -->
+
+        <div class="upload-panel">
+
+
+            <!-- UPLOAD HEADER -->
+
+            <div class="upload-panel-header">
+
+
+                <div class="upload-title-icon">
+
+                    <i class="fa-solid fa-file-waveform"></i>
+
+                </div>
+
+
+                <div>
+
+                    <h2>Upload Your Report</h2>
+
+                    <p>
+                        PDF laboratory reports only
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- ERROR MESSAGE -->
+
+            {% if error %}
+
+            <div class="report-error">
+
+                <i class="fa-solid fa-circle-exclamation"></i>
+
+                {{ error }}
+
+            </div>
+
+            {% endif %}
+
+
+            <!-- UPLOAD FORM -->
+
+            <form
+                action="{{ url_for('analyze_report') }}"
+                method="POST"
+                enctype="multipart/form-data"
+                id="reportForm"
+            >
+
+
+                <!-- FILE UPLOAD AREA -->
+
+                <label
+                    for="reportFile"
+                    class="file-upload-area"
+                    id="dropArea"
+                >
+
+
+                    <div class="upload-cloud">
+
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+
+                    </div>
+
+
+                    <h3>
+                        Choose a laboratory report
+                    </h3>
+
+
+                    <p>
+
+                        Drag and drop your PDF here
+
+                        <br>
+
+                        <span>
+                            or click to browse your files
+                        </span>
+
+                    </p>
+
+
+                    <div class="file-type">
+
+                        <i class="fa-solid fa-file-pdf"></i>
+
+                        PDF files supported
+
+                    </div>
+
+
+                </label>
+
+
+                <!-- REAL FILE INPUT -->
+
+                <input
+                    type="file"
+                    name="report"
+                    id="reportFile"
+                    accept=".pdf,application/pdf"
+                    required
+                    hidden
+                >
+
+
+                <!-- SELECTED FILE -->
+
+                <div
+                    class="selected-file"
+                    id="selectedFile"
+                >
+
+
+                    <div class="selected-file-left">
+
+
+                        <div class="pdf-icon">
+
+                            <i class="fa-solid fa-file-pdf"></i>
+
+                        </div>
+
+
+                        <div>
+
+                            <strong id="fileName">
+                                No file selected
+                            </strong>
+
+                            <span id="fileStatus">
+                                Select a PDF report to continue
+                            </span>
+
+                        </div>
+
+
+                    </div>
+
+
+                    <i
+                        class="fa-solid fa-circle-check file-check"
+                        id="fileCheck"
+                    ></i>
+
+
+                </div>
+
+
+                <!-- ANALYZE BUTTON -->
+
+                <button
+                    type="submit"
+                    class="analyze-btn"
+                    id="analyzeBtn"
+                >
+
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+
+                    <span>
+                        Analyze Report with AI
+                    </span>
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </button>
+
+
+                <!-- SECURITY TEXT -->
+
+                <p class="upload-security">
+
+                    <i class="fa-solid fa-shield-halved"></i>
+
+                    Your report is processed securely
+
+                </p>
+
+
+            </form>
+
+
+        </div>
+
+
+    </section>
+
+
+    <!-- =========================================
+         HOW IT WORKS
+    ========================================== -->
+
+    <section class="how-it-works">
+
+
+        <div class="section-heading">
+
+            <span>
+                HOW IT WORKS
+            </span>
+
+            <h2>
+                Get insights in three simple steps
+            </h2>
+
+            <p>
+                Upload your report and let AI help you understand it better.
+            </p>
+
+        </div>
+
+
+        <div class="steps-container">
+
+
+            <!-- STEP 1 -->
+
+            <div class="step-card">
+
+                <div class="step-number">
+                    01
+                </div>
+
+                <div class="step-icon">
+
+                    <i class="fa-solid fa-file-arrow-up"></i>
+
+                </div>
+
+                <h3>
+                    Upload Report
+                </h3>
+
+                <p>
+                    Upload your laboratory report in PDF format.
+                </p>
+
+            </div>
+
+
+            <div class="step-line"></div>
+
+
+            <!-- STEP 2 -->
+
+            <div class="step-card">
+
+                <div class="step-number">
+                    02
+                </div>
+
+                <div class="step-icon">
+
+                    <i class="fa-solid fa-microchip"></i>
+
+                </div>
+
+                <h3>
+                    AI Analysis
+                </h3>
+
+                <p>
+                    Our AI analyzes the information in your report.
+                </p>
+
+            </div>
+
+
+            <div class="step-line"></div>
+
+
+            <!-- STEP 3 -->
+
+            <div class="step-card">
+
+                <div class="step-number">
+                    03
+                </div>
+
+                <div class="step-icon">
+
+                    <i class="fa-solid fa-chart-line"></i>
+
+                </div>
+
+                <h3>
+                    Get Insights
+                </h3>
+
+                <p>
+                    Receive a clear explanation of your report results.
+                </p>
+
+            </div>
+
+
+        </div>
+
+
+    </section>
+
+
+    <!-- =========================================
+         AI ANALYSIS RESULT
+    ========================================== -->
+
+    {% if analysis %}
+
+    <section class="analysis-section">
+
+
+        <!-- ANALYSIS HEADER -->
+
+        <div class="analysis-header">
+
+
+            <div class="analysis-title">
+
+
+                <div class="analysis-icon">
+
+                    <i class="fa-solid fa-stethoscope"></i>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        AI GENERATED REPORT
+                    </span>
+
+                    <h2>
+                        Your Lab Report Analysis
+                    </h2>
+
+                </div>
+
+
+            </div>
+
+
+            <div class="analysis-status">
+
+                <i class="fa-solid fa-circle-check"></i>
+
+                Analysis Complete
+
+            </div>
+
+
+        </div>
+
+
+        <!-- AI RESULT -->
+
+        <div class="result-box">
+
+            {{ analysis | safe }}
+
+        </div>
+
+
+        <!-- MEDICAL DISCLAIMER -->
+
+        <div class="medical-disclaimer">
+
+
+            <div class="disclaimer-icon">
+
+                <i class="fa-solid fa-circle-info"></i>
+
+            </div>
+
+
+            <div>
+
+                <strong>
+                    Important Medical Disclaimer
+                </strong>
+
+                <p>
+
+                    This AI-generated analysis is provided for informational
+                    purposes only and should not replace professional medical
+                    advice, diagnosis, or treatment. Please consult a qualified
+                    healthcare professional regarding your results.
+
+                </p>
+
+            </div>
+
+
+        </div>
+
+
+    </section>
+
+    {% endif %}
+
+
+</div>
+
+
+<!-- =========================================
+     FILE UPLOAD JAVASCRIPT
+========================================== -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+
+    const fileInput = document.getElementById("reportFile");
+    const fileName = document.getElementById("fileName");
+    const fileStatus = document.getElementById("fileStatus");
+    const selectedFile = document.getElementById("selectedFile");
+    const fileCheck = document.getElementById("fileCheck");
+    const dropArea = document.getElementById("dropArea");
+    const form = document.getElementById("reportForm");
+    const analyzeBtn = document.getElementById("analyzeBtn");
+
+
+    if (!fileInput) {
+        return;
+    }
+
+
+    function updateSelectedFile(file) {
+
+        if (!file) {
+            return;
+        }
+
+
+        const isPdf =
+            file.type === "application/pdf" ||
+            file.name.toLowerCase().endsWith(".pdf");
+
+
+        if (!isPdf) {
+
+            alert("Please upload a PDF laboratory report.");
+
+            fileInput.value = "";
+
+            return;
+        }
+
+
+        fileName.textContent = file.name;
+
+
+        fileStatus.textContent =
+            (file.size / 1024 / 1024).toFixed(2)
+            + " MB • Ready to analyze";
+
+
+        selectedFile.classList.add("file-selected");
+
+
+        if (fileCheck) {
+            fileCheck.style.display = "block";
+        }
+
+    }
+
+
+    fileInput.addEventListener("change", function () {
+
+        if (this.files.length > 0) {
+            updateSelectedFile(this.files[0]);
+        }
+
+    });
+
+
+    dropArea.addEventListener("dragover", function (e) {
+
+        e.preventDefault();
+
+        dropArea.classList.add("drag-active");
+
+    });
+
+
+    dropArea.addEventListener("dragleave", function () {
+
+        dropArea.classList.remove("drag-active");
+
+    });
+
+
+    dropArea.addEventListener("drop", function (e) {
+
+        e.preventDefault();
+
+        dropArea.classList.remove("drag-active");
+
+
+        const droppedFiles = e.dataTransfer.files;
+
+
+        if (droppedFiles.length === 0) {
+            return;
+        }
+
+
+        const file = droppedFiles[0];
+
+
+        const isPdf =
+            file.type === "application/pdf" ||
+            file.name.toLowerCase().endsWith(".pdf");
+
+
+        if (!isPdf) {
+
+            alert("Please upload a PDF laboratory report.");
+
+            return;
+        }
+
+
+        const dataTransfer = new DataTransfer();
+
+        dataTransfer.items.add(file);
+
+        fileInput.files = dataTransfer.files;
+
+        fileInput.dispatchEvent(
+            new Event("change")
+        );
+
+    });
+
+
+    if (form && analyzeBtn) {
+
+        form.addEventListener("submit", function () {
+
+            if (fileInput.files.length > 0) {
+
+                analyzeBtn.classList.add("loading");
+
+                analyzeBtn.disabled = true;
+
+                analyzeBtn.innerHTML = `
+                    <i class="fa-solid fa-spinner fa-spin"></i>
+                    <span>Analyzing Your Report...</span>
+                `;
+
+            }
+
+        });
+
+    }
+
+
+});
+
+</script>
+
+
+{% endblock %}

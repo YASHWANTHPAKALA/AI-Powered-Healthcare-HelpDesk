@@ -1,0 +1,416 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Book Appointment | AI HealthCare HelpDesk</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+            min-height: 100vh;
+            padding: 30px 16px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #0f766e;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 8px 28px rgba(15, 23, 42, 0.08);
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .heading .icon {
+            font-size: 42px;
+        }
+
+        h1 {
+            font-size: 28px;
+            margin: 10px 0;
+        }
+
+        .subtitle {
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        .doctor-card {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            background: #f0fdfa;
+            border: 1px solid #ccfbf1;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 28px;
+        }
+
+        .doctor-icon {
+            font-size: 38px;
+            background: #ccfbf1;
+            border-radius: 50%;
+            width: 70px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .doctor-info h2 {
+            margin: 0 0 8px;
+            font-size: 21px;
+        }
+
+        .doctor-info p {
+            margin: 5px 0;
+            color: #475569;
+            line-height: 1.5;
+        }
+
+        .fee {
+            color: #0f766e !important;
+            font-size: 21px;
+            font-weight: bold;
+            margin-top: 10px !important;
+        }
+
+        .section-title {
+            font-size: 20px;
+            margin: 0 0 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 15px;
+            background: #ffffff;
+            color: #1e293b;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #0f766e;
+            box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 110px;
+        }
+
+        .note {
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            color: #92400e;
+            border-radius: 8px;
+            padding: 14px;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 22px;
+        }
+
+        .submit-button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 9px;
+            background: #0f766e;
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .submit-button:hover {
+            background: #115e59;
+        }
+
+        .alert {
+            padding: 14px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .alert-success {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .alert-danger,
+        .alert-error {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .appointment-summary {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .appointment-summary p {
+            line-height: 1.6;
+        }
+
+        .action-link {
+            display: inline-block;
+            margin: 10px 10px 0 0;
+            padding: 11px 16px;
+            background: #0f766e;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+        }
+
+        .action-link.secondary {
+            background: #475569;
+        }
+
+        @media (max-width: 550px) {
+            .card {
+                padding: 20px;
+            }
+
+            .doctor-card {
+                align-items: flex-start;
+                padding: 15px;
+            }
+
+            .doctor-icon {
+                width: 52px;
+                height: 52px;
+                font-size: 28px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="container">
+
+        <a class="back-link" href="{{ url_for('dashboard') }}">
+            ← Back to Dashboard
+        </a>
+
+        <section class="card">
+
+            <div class="heading">
+                <div class="icon">🏥</div>
+                <h1>Book an Appointment</h1>
+                <p class="subtitle">
+                    Choose your preferred date and time for a doctor consultation.
+                </p>
+            </div>
+
+            {% if success %}
+                <div class="alert alert-success">
+                    Your appointment request has been submitted.
+                </div>
+
+                {% if appointment %}
+                    <div class="appointment-summary">
+                        <h2>Appointment Details</h2>
+
+                        <p>
+                            <strong>Doctor:</strong>
+                            {{ appointment['doctor_name'] }}
+                        </p>
+
+                        <p>
+                            <strong>Date:</strong>
+                            {{ appointment['appointment_date'] }}
+                        </p>
+
+                        <p>
+                            <strong>Time:</strong>
+                            {{ appointment['appointment_time'] }}
+                        </p>
+
+                        <p>
+                            <strong>Status:</strong>
+                            {{ appointment['status'] }}
+                        </p>
+                    </div>
+                {% endif %}
+
+                <a class="action-link"
+                   href="{{ url_for('my_appointments') }}">
+                    My Appointments
+                </a>
+
+                <a class="action-link secondary"
+                   href="{{ url_for('dashboard') }}">
+                    Dashboard
+                </a>
+
+            {% else %}
+
+                <div class="doctor-card">
+                    <div class="doctor-icon">👨‍⚕️</div>
+
+                    <div class="doctor-info">
+                        <h2>Dr. {{ doctor['fullname'] }}</h2>
+
+                        <p>
+                            <strong>Specialization:</strong>
+                            {{ doctor['specialization'] }}
+                        </p>
+
+                        {% if doctor['qualification'] %}
+                            <p>
+                                <strong>Qualification:</strong>
+                                {{ doctor['qualification'] }}
+                            </p>
+                        {% endif %}
+
+                        {% if doctor['experience'] is not none %}
+                            <p>
+                                <strong>Experience:</strong>
+                                {{ doctor['experience'] }} years
+                            </p>
+                        {% endif %}
+
+                        {% if doctor['hospital'] %}
+                            <p>
+                                <strong>Hospital:</strong>
+                                {{ doctor['hospital'] }}
+                            </p>
+                        {% endif %}
+
+                    </div>
+                </div>
+
+                <h2 class="section-title">Appointment Information</h2>
+
+                <form
+                    method="POST"
+                    action="{{ url_for('book_appointment', doctor_id=doctor['id']) }}"
+                >
+                    <div class="form-group">
+                        <label for="appointment_date">
+                            Appointment Date
+                        </label>
+
+                        <input
+                            type="date"
+                            id="appointment_date"
+                            name="appointment_date"
+                            min="{{ '' }}"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="appointment_time">
+                            Preferred Appointment Time
+                        </label>
+
+                        <select
+                            id="appointment_time"
+                            name="appointment_time"
+                            required
+                        >
+                            <option value="">Select a time</option>
+                            <option value="09:00 AM">09:00 AM</option>
+                            <option value="10:00 AM">10:00 AM</option>
+                            <option value="11:00 AM">11:00 AM</option>
+                            <option value="12:00 PM">12:00 PM</option>
+                            <option value="02:00 PM">02:00 PM</option>
+                            <option value="03:00 PM">03:00 PM</option>
+                            <option value="04:00 PM">04:00 PM</option>
+                            <option value="05:00 PM">05:00 PM</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reason">
+                            Reason for Consultation
+                        </label>
+
+                        <textarea
+                            id="reason"
+                            name="reason"
+                            placeholder="Briefly describe why you want to consult the doctor..."
+                            required
+                        ></textarea>
+                    </div>
+
+                    <button class="submit-button" type="submit">
+                        Submit Appointment Request
+                    </button>
+                </form>
+
+            {% endif %}
+
+        </section>
+    </main>
+
+    <script>
+        const dateInput = document.getElementById("appointment_date");
+
+        if (dateInput) {
+            const today = new Date();
+            const localToday = new Date(
+                today.getTime() - today.getTimezoneOffset() * 60000
+            ).toISOString().split("T")[0];
+
+            dateInput.min = localToday;
+        }
+    </script>
+</body>
+</html>

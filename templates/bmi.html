@@ -1,0 +1,448 @@
+{% extends "base.html" %}
+
+{% block title %}BMI Calculator | AI HealthCare HelpDesk{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/bmi.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="bmi-page">
+
+    <!-- =========================
+         LEFT INFORMATION SECTION
+    ========================== -->
+
+    <div class="bmi-info-section">
+
+        <div class="health-badge">
+            <i class="fa-solid fa-heart-pulse"></i>
+            HEALTH ANALYSIS
+        </div>
+
+        <h1>
+            BMI <span>Calculator</span>
+        </h1>
+
+        <h2>Know Your Body, Live Healthier</h2>
+
+        <p class="intro-text">
+            Calculate your Body Mass Index and get personalized AI-powered
+            recommendations to help you understand and maintain a healthy weight.
+        </p>
+
+
+        <!-- =========================
+             FEATURE CARDS
+        ========================== -->
+
+        <div class="feature-cards">
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    <i class="fa-solid fa-file-circle-check"></i>
+                </div>
+
+                <h3>Instant Results</h3>
+
+                <p>
+                    Get your BMI result in seconds.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    <i class="fa-solid fa-robot"></i>
+                </div>
+
+                <h3>AI Health Advice</h3>
+
+                <p>
+                    Personalized wellness guidance.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    <i class="fa-solid fa-shield-heart"></i>
+                </div>
+
+                <h3>Private & Secure</h3>
+
+                <p>
+                    Your health data stays private.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- =========================
+             BMI CATEGORY RANGES
+        ========================== -->
+
+        <div class="bmi-ranges">
+
+            <div class="ranges-header">
+
+                <i class="fa-solid fa-chart-simple"></i>
+
+                <div>
+                    <h3>Understanding BMI Ranges</h3>
+                    <p>See where your BMI falls</p>
+                </div>
+
+            </div>
+
+
+            <div class="range-grid">
+
+                <!-- Underweight -->
+
+                <div class="range-item underweight-range">
+
+                    <span class="range-dot"></span>
+
+                    <div>
+                        <strong>Underweight</strong>
+                        <small>Below 18.5</small>
+                    </div>
+
+                </div>
+
+
+                <!-- Normal -->
+
+                <div class="range-item normal-range">
+
+                    <span class="range-dot"></span>
+
+                    <div>
+                        <strong>Normal Weight</strong>
+                        <small>18.5 – 24.9</small>
+                    </div>
+
+                </div>
+
+
+                <!-- Overweight -->
+
+                <div class="range-item overweight-range">
+
+                    <span class="range-dot"></span>
+
+                    <div>
+                        <strong>Overweight</strong>
+                        <small>25.0 – 29.9</small>
+                    </div>
+
+                </div>
+
+
+                <!-- Obesity -->
+
+                <div class="range-item obesity-range">
+
+                    <span class="range-dot"></span>
+
+                    <div>
+                        <strong>Obesity</strong>
+                        <small>30.0 and above</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         RIGHT CALCULATOR SECTION
+    ========================== -->
+
+    <div class="bmi-card">
+
+
+        <!-- =========================
+             CALCULATOR HEADER
+        ========================== -->
+
+        <div class="calculator-header">
+
+            <div class="calculator-icon">
+                <i class="fa-solid fa-weight-scale"></i>
+            </div>
+
+            <div>
+
+                <h2>BMI Calculator</h2>
+
+                <p>
+                    Calculate your Body Mass Index
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="header-line"></div>
+
+
+        <!-- =========================
+             BMI FORM
+        ========================== -->
+
+        <form method="POST" action="{{ url_for('bmi') }}">
+
+            <!-- Weight -->
+
+            <div class="form-group">
+
+                <div class="label-row">
+
+                    <label for="weight">
+
+                        <i class="fa-solid fa-weight-hanging"></i>
+
+                        Weight (kg)
+
+                    </label>
+
+                    <span class="unit">kg</span>
+
+                </div>
+
+
+                <div class="input-wrapper">
+
+                    <input
+                        type="number"
+                        id="weight"
+                        name="weight"
+                        placeholder="Enter your weight in kilograms"
+                        step="0.1"
+                        min="1"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!-- Height -->
+
+            <div class="form-group">
+
+                <div class="label-row">
+
+                    <label for="height">
+
+                        <i class="fa-solid fa-ruler-vertical"></i>
+
+                        Height (cm)
+
+                    </label>
+
+                    <span class="unit">cm</span>
+
+                </div>
+
+
+                <div class="input-wrapper">
+
+                    <input
+                        type="number"
+                        id="height"
+                        name="height"
+                        placeholder="Enter your height in centimeters"
+                        step="0.1"
+                        min="1"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!-- Calculate Button -->
+
+            <button type="submit" class="calculate-btn">
+
+                <i class="fa-solid fa-calculator"></i>
+
+                <span>Calculate BMI</span>
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </button>
+
+        </form>
+
+
+        <!-- =========================
+             PRIVACY TEXT
+        ========================== -->
+
+        <div class="privacy-text">
+
+            <i class="fa-solid fa-shield-heart"></i>
+
+            Your information is used only to calculate your BMI
+
+        </div>
+
+
+        <!-- =========================
+             BMI RESULT
+        ========================== -->
+
+        {% if bmi %}
+
+        <div class="bmi-result">
+
+            <h2>Your BMI Result</h2>
+
+
+            <div class="bmi-value">
+                {{ bmi }}
+            </div>
+
+
+            <div class="bmi-category
+                {% if category == 'Underweight' %}result-underweight
+                {% elif category == 'Normal Weight' %}result-normal
+                {% elif category == 'Overweight' %}result-overweight
+                {% else %}result-obesity
+                {% endif %}
+            ">
+
+                {% if category == "Underweight" %}
+
+                    <span class="status-dot"></span>
+                    UNDERWEIGHT
+
+                {% elif category == "Normal Weight" %}
+
+                    <span class="status-dot"></span>
+                    NORMAL WEIGHT
+
+                {% elif category == "Overweight" %}
+
+                    <span class="status-dot"></span>
+                    OVERWEIGHT
+
+                {% elif category == "Obesity" %}
+
+                    <span class="status-dot"></span>
+                    OBESITY
+
+                {% endif %}
+
+            </div>
+
+
+            <p class="result-message">
+                {{ message }}
+            </p>
+
+
+            <div class="normal-range-box">
+
+                <span>
+                    Healthy BMI Range
+                </span>
+
+                <strong>
+                    18.5 – 24.9
+                </strong>
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
+
+        <!-- =========================
+             AI RECOMMENDATIONS
+        ========================== -->
+
+        {% if ai_advice %}
+
+        <div class="ai-advice">
+
+            <div class="ai-advice-header">
+
+                <div class="ai-icon">
+
+                    <i class="fa-solid fa-robot"></i>
+
+                </div>
+
+
+                <div>
+
+                    <h2>AI Health Recommendations</h2>
+
+                    <p>
+                        Personalized guidance based on your BMI category
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="ai-advice-content">
+
+                {{ ai_advice | safe }}
+
+            </div>
+
+
+            <div class="ai-disclaimer">
+
+                <i class="fa-solid fa-circle-info"></i>
+
+                This AI-generated information is for general educational
+                purposes only and is not a medical diagnosis.
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
+
+        <!-- =========================
+             BACK TO DASHBOARD
+        ========================== -->
+
+        <a href="{{ url_for('dashboard') }}" class="back-btn">
+
+            <i class="fa-solid fa-arrow-left"></i>
+
+            Back to Dashboard
+
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}
