@@ -1,0 +1,1223 @@
+/* =========================================
+   BMI CALCULATOR - GREEN HEALTHCARE THEME
+========================================= */
+
+
+/* =========================================
+   MAIN PAGE LAYOUT
+========================================= */
+
+.bmi-page {
+    min-height: 100vh;
+
+    padding: 55px 70px;
+
+    display: grid;
+
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+
+    gap: 70px;
+
+    align-items: start;
+
+    position: relative;
+
+    box-sizing: border-box;
+}
+
+
+/* =========================================
+   LEFT INFORMATION SECTION
+========================================= */
+
+.bmi-info-section {
+    width: 100%;
+
+    max-width: 620px;
+
+    padding-top: 0;
+
+    align-self: start;
+}
+
+
+/* =========================================
+   HEALTH BADGE
+========================================= */
+
+.health-badge {
+    width: fit-content;
+
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 10px 18px;
+
+    border-radius: 30px;
+
+    background: rgba(43, 133, 119, 0.10);
+
+    border: 1px solid rgba(43, 133, 119, 0.25);
+
+    color: #27796e;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    letter-spacing: 1px;
+}
+
+
+.health-badge i {
+    font-size: 14px;
+}
+
+
+/* =========================================
+   MAIN HEADING
+========================================= */
+
+.bmi-info-section h1 {
+    margin: 28px 0 10px;
+
+    font-size: 64px;
+
+    line-height: 1.05;
+
+    font-weight: 800;
+
+    color: #26384a;
+}
+
+
+.bmi-info-section h1 span {
+    color: #2f9789;
+}
+
+
+/* =========================================
+   SUBTITLE
+========================================= */
+
+.bmi-info-section h2 {
+    margin: 0 0 14px;
+
+    font-size: 25px;
+
+    color: #536274;
+
+    font-weight: 700;
+}
+
+
+/* =========================================
+   INTRO TEXT
+========================================= */
+
+.intro-text {
+    max-width: 600px;
+
+    margin: 0;
+
+    color: #687789;
+
+    font-size: 17px;
+
+    line-height: 1.75;
+}
+
+
+/* =========================================
+   FEATURE CARDS
+========================================= */
+
+.feature-cards {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 15px;
+
+    margin-top: 35px;
+}
+
+
+.feature-card {
+    min-height: 170px;
+
+    padding: 22px 15px;
+
+    text-align: center;
+
+    background: rgba(255, 255, 255, 0.70);
+
+    border: 1px solid rgba(185, 207, 211, 0.75);
+
+    border-radius: 20px;
+
+    box-shadow: 0 10px 30px rgba(40, 80, 80, 0.05);
+
+    transition: 0.25s ease;
+
+    box-sizing: border-box;
+}
+
+
+.feature-card:hover {
+    transform: translateY(-4px);
+
+    box-shadow: 0 15px 35px rgba(40, 100, 90, 0.10);
+}
+
+
+.feature-icon {
+    width: 52px;
+
+    height: 52px;
+
+    margin: 0 auto 15px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 16px;
+
+    background: #e3f2ef;
+
+    color: #2c887b;
+
+    font-size: 20px;
+}
+
+
+.feature-card h3 {
+    margin: 0 0 8px;
+
+    font-size: 15px;
+
+    color: #3b4b5d;
+}
+
+
+.feature-card p {
+    margin: 0;
+
+    color: #748192;
+
+    font-size: 13px;
+
+    line-height: 1.5;
+}
+
+
+/* =========================================
+   BMI RANGE SECTION
+========================================= */
+
+.bmi-ranges {
+    margin-top: 28px;
+
+    padding: 22px;
+
+    background: rgba(255, 255, 255, 0.65);
+
+    border: 1px solid rgba(185, 207, 211, 0.75);
+
+    border-radius: 20px;
+
+    box-shadow: 0 10px 30px rgba(40, 80, 80, 0.04);
+
+    box-sizing: border-box;
+}
+
+
+/* Range Header */
+
+.ranges-header {
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    margin-bottom: 18px;
+}
+
+
+.ranges-header > i {
+    width: 42px;
+
+    height: 42px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 12px;
+
+    background: #e3f2ef;
+
+    color: #2c887b;
+}
+
+
+.ranges-header h3 {
+    margin: 0 0 3px;
+
+    color: #34475a;
+
+    font-size: 17px;
+}
+
+
+.ranges-header p {
+    margin: 0;
+
+    color: #7b8897;
+
+    font-size: 13px;
+}
+
+
+/* =========================================
+   RANGE GRID
+========================================= */
+
+.range-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 10px;
+}
+
+
+.range-item {
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 12px;
+
+    border-radius: 12px;
+
+    background: #f8fbfb;
+
+    border: 1px solid #e3ebea;
+
+    box-sizing: border-box;
+}
+
+
+.range-item strong {
+    display: block;
+
+    margin-bottom: 3px;
+
+    font-size: 13px;
+
+    color: #425466;
+}
+
+
+.range-item small {
+    display: block;
+
+    color: #7c8998;
+
+    font-size: 12px;
+}
+
+
+.range-dot {
+    width: 10px;
+
+    height: 10px;
+
+    border-radius: 50%;
+
+    flex-shrink: 0;
+}
+
+
+.underweight-range .range-dot {
+    background: #4d9de0;
+}
+
+
+.normal-range .range-dot {
+    background: #35a881;
+}
+
+
+.overweight-range .range-dot {
+    background: #e6a23c;
+}
+
+
+.obesity-range .range-dot {
+    background: #df6262;
+}
+
+
+/* =========================================
+   RIGHT CALCULATOR CARD
+========================================= */
+
+.bmi-card {
+    width: 100%;
+
+    max-width: 680px;
+
+    padding: 34px;
+
+    background: rgba(255, 255, 255, 0.90);
+
+    border: 1px solid rgba(193, 211, 215, 0.85);
+
+    border-radius: 28px;
+
+    box-shadow: 0 22px 55px rgba(34, 75, 75, 0.10);
+
+    box-sizing: border-box;
+
+    align-self: start;
+
+    margin: 0;
+}
+
+
+/* =========================================
+   CALCULATOR HEADER
+========================================= */
+
+.calculator-header {
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+}
+
+
+.calculator-icon {
+    width: 60px;
+
+    height: 60px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    border-radius: 18px;
+
+    background: #e1f0ed;
+
+    color: #287f73;
+
+    font-size: 25px;
+}
+
+
+.calculator-header h2 {
+    margin: 0 0 5px;
+
+    font-size: 25px;
+
+    color: #344354;
+}
+
+
+.calculator-header p {
+    margin: 0;
+
+    font-size: 14px;
+
+    color: #758394;
+}
+
+
+/* =========================================
+   HEADER LINE
+========================================= */
+
+.header-line {
+    height: 1px;
+
+    margin: 20px 0;
+
+    background: #e3e9e9;
+}
+
+
+/* =========================================
+   FORM
+========================================= */
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+
+.label-row {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 9px;
+}
+
+
+.label-row label {
+    font-weight: 700;
+
+    color: #405062;
+
+    font-size: 15px;
+}
+
+
+.label-row label i {
+    margin-right: 8px;
+
+    color: #2b887b;
+}
+
+
+.unit {
+    padding: 6px 11px;
+
+    border-radius: 12px;
+
+    background: #edf2f3;
+
+    color: #6d7b8b;
+
+    font-size: 12px;
+
+    font-weight: 700;
+}
+
+
+/* =========================================
+   INPUTS
+========================================= */
+
+.input-wrapper input {
+    width: 100%;
+
+    box-sizing: border-box;
+
+    padding: 16px 18px;
+
+    border: 1px solid #d6e0e1;
+
+    border-radius: 16px;
+
+    background: #fbfcfc;
+
+    color: #35485a;
+
+    font-size: 15px;
+
+    outline: none;
+
+    transition: 0.2s ease;
+}
+
+
+.input-wrapper input:focus {
+    border-color: #2d9788;
+
+    background: #ffffff;
+
+    box-shadow: 0 0 0 4px rgba(45, 151, 136, 0.10);
+}
+
+
+.input-wrapper input::placeholder {
+    color: #9aa6b2;
+}
+
+
+/* =========================================
+   CALCULATE BUTTON
+========================================= */
+
+.calculate-btn {
+    width: 100%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    margin-top: 6px;
+
+    padding: 17px;
+
+    border: none;
+
+    border-radius: 15px;
+
+    background: linear-gradient(
+        90deg,
+        #277b70,
+        #329f90
+    );
+
+    color: #ffffff;
+
+    font-size: 16px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    box-shadow: 0 12px 25px rgba(38, 135, 120, 0.22);
+
+    transition: 0.25s ease;
+}
+
+
+.calculate-btn:hover {
+    transform: translateY(-2px);
+
+    box-shadow: 0 16px 30px rgba(38, 135, 120, 0.30);
+}
+
+
+.calculate-btn:active {
+    transform: translateY(0);
+}
+
+
+.calculate-btn i:last-child {
+    margin-left: 5px;
+}
+
+
+/* =========================================
+   PRIVACY TEXT
+========================================= */
+
+.privacy-text {
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 8px;
+
+    margin: 16px 0 0;
+
+    color: #778594;
+
+    font-size: 12px;
+
+    text-align: center;
+}
+
+
+.privacy-text i {
+    color: #2d9788;
+}
+
+
+/* =========================================
+   BMI INFORMATION NOTE
+   HIDE WHEN EMPTY
+========================================= */
+
+.bmi-info-note {
+    display: none;
+}
+
+
+.bmi-info-note:has(*) {
+    display: flex;
+
+    gap: 13px;
+
+    padding: 17px;
+
+    margin-top: 20px;
+
+    border-radius: 15px;
+
+    background: #f2f7f6;
+
+    border: 1px solid #e0ebea;
+}
+
+
+/* =========================================
+   NOTE ICON
+========================================= */
+
+.note-icon {
+    width: 35px;
+
+    height: 35px;
+
+    min-width: 35px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #dcefeb;
+
+    color: #278276;
+}
+
+
+.bmi-info-note p {
+    margin: 0 0 7px;
+
+    color: #687889;
+
+    font-size: 13px;
+
+    line-height: 1.55;
+}
+
+
+.bmi-info-note span {
+    color: #277c70;
+
+    font-size: 12px;
+
+    font-weight: 700;
+}
+
+
+/* =========================================
+   BMI RESULT
+========================================= */
+
+.bmi-result {
+    margin-top: 28px;
+
+    padding: 28px;
+
+    text-align: center;
+
+    background: linear-gradient(
+        135deg,
+        #f1f9f7,
+        #e8f5f2
+    );
+
+    border: 1px solid #cfe5df;
+
+    border-radius: 22px;
+}
+
+
+.bmi-result h2 {
+    margin: 0 0 12px;
+
+    color: #3d4d5d;
+
+    font-size: 24px;
+}
+
+
+.bmi-value {
+    margin-bottom: 14px;
+
+    color: #278276;
+
+    font-size: 52px;
+
+    font-weight: 800;
+}
+
+
+.bmi-category {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 8px;
+
+    margin-bottom: 12px;
+
+    font-size: 17px;
+
+    font-weight: 800;
+
+    letter-spacing: 0.4px;
+}
+
+
+.status-dot {
+    width: 11px;
+
+    height: 11px;
+
+    border-radius: 50%;
+}
+
+
+/* =========================================
+   RESULT COLORS
+========================================= */
+
+.result-underweight {
+    color: #3189d8;
+}
+
+
+.result-underweight .status-dot {
+    background: #3189d8;
+}
+
+
+.result-normal {
+    color: #278276;
+}
+
+
+.result-normal .status-dot {
+    background: #35a881;
+}
+
+
+.result-overweight {
+    color: #d38d22;
+}
+
+
+.result-overweight .status-dot {
+    background: #e6a23c;
+}
+
+
+.result-obesity {
+    color: #d95757;
+}
+
+
+.result-obesity .status-dot {
+    background: #df6262;
+}
+
+
+.result-message {
+    margin: 0 0 18px;
+
+    color: #657587;
+}
+
+
+/* =========================================
+   HEALTHY RANGE BOX
+========================================= */
+
+.normal-range-box {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 11px 16px;
+
+    border-radius: 12px;
+
+    background: #ffffff;
+
+    border: 1px solid #d8e8e4;
+}
+
+
+.normal-range-box span {
+    color: #738192;
+
+    font-size: 13px;
+}
+
+
+.normal-range-box strong {
+    color: #287e72;
+
+    font-size: 14px;
+}
+
+
+/* =========================================
+   AI RECOMMENDATIONS
+========================================= */
+
+.ai-advice {
+    margin-top: 28px;
+
+    padding: 28px;
+
+    background: #ffffff;
+
+    border: 1px solid #dce8e6;
+
+    border-radius: 22px;
+
+    box-shadow: 0 10px 28px rgba(30, 80, 70, 0.05);
+}
+
+
+.ai-advice-header {
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+
+    margin-bottom: 22px;
+}
+
+
+.ai-icon {
+    width: 48px;
+
+    height: 48px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    border-radius: 14px;
+
+    background: #e1f1ee;
+
+    color: #278276;
+
+    font-size: 20px;
+}
+
+
+.ai-advice-header h2 {
+    margin: 0 0 4px;
+
+    color: #354657;
+
+    font-size: 22px;
+}
+
+
+.ai-advice-header p {
+    margin: 0;
+
+    color: #81909e;
+
+    font-size: 13px;
+}
+
+
+/* =========================================
+   AI CONTENT
+========================================= */
+
+.ai-advice-content {
+    color: #4e5d6d;
+
+    font-size: 15px;
+
+    line-height: 1.75;
+}
+
+
+.ai-advice-content h1,
+.ai-advice-content h2,
+.ai-advice-content h3 {
+    color: #2f4858;
+}
+
+
+.ai-advice-content h1 {
+    font-size: 24px;
+}
+
+
+.ai-advice-content h2 {
+    margin-top: 24px;
+
+    padding-bottom: 8px;
+
+    border-bottom: 1px solid #e3ecea;
+
+    font-size: 20px;
+}
+
+
+.ai-advice-content h3 {
+    margin-top: 22px;
+
+    font-size: 17px;
+}
+
+
+.ai-advice-content p {
+    margin-bottom: 14px;
+}
+
+
+.ai-advice-content ul {
+    padding-left: 22px;
+
+    margin-bottom: 18px;
+}
+
+
+.ai-advice-content li {
+    margin-bottom: 8px;
+}
+
+
+.ai-advice-content strong {
+    color: #344c5c;
+}
+
+
+/* =========================================
+   AI DISCLAIMER
+========================================= */
+
+.ai-disclaimer {
+    margin-top: 24px;
+
+    padding: 14px;
+
+    border-radius: 12px;
+
+    background: #f4f8f7;
+
+    color: #71808f;
+
+    font-size: 12px;
+
+    line-height: 1.6;
+}
+
+
+.ai-disclaimer i {
+    margin-right: 7px;
+
+    color: #278276;
+}
+
+
+/* =========================================
+   BACK BUTTON
+========================================= */
+
+.back-btn {
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 8px;
+
+    width: fit-content;
+
+    margin: 30px auto 0;
+
+    color: #287e72;
+
+    text-decoration: none;
+
+    font-weight: 700;
+
+    font-size: 14px;
+
+    transition: 0.2s ease;
+}
+
+
+.back-btn:hover {
+    color: #1d655b;
+
+    transform: translateX(-2px);
+}
+
+
+/* =========================================
+   RESPONSIVE - LARGE TABLETS
+========================================= */
+
+@media (max-width: 1200px) {
+
+    .bmi-page {
+        padding: 45px 40px;
+
+        gap: 45px;
+
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+
+    .bmi-info-section h1 {
+        font-size: 52px;
+    }
+
+
+    .feature-card {
+        min-height: 165px;
+    }
+
+}
+
+
+/* =========================================
+   RESPONSIVE - TABLET
+========================================= */
+
+@media (max-width: 950px) {
+
+    .bmi-page {
+        grid-template-columns: 1fr;
+
+        padding: 35px 25px;
+
+        gap: 40px;
+    }
+
+
+    .bmi-info-section {
+        max-width: 650px;
+
+        margin: 0 auto;
+
+        padding-top: 0;
+    }
+
+
+    .bmi-card {
+        max-width: 650px;
+
+        margin: 0 auto;
+    }
+
+}
+
+
+/* =========================================
+   RESPONSIVE - MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .bmi-page {
+        padding: 25px 15px;
+
+        gap: 30px;
+    }
+
+
+    .bmi-info-section h1 {
+        font-size: 43px;
+    }
+
+
+    .bmi-info-section h2 {
+        font-size: 21px;
+    }
+
+
+    .intro-text {
+        font-size: 15px;
+    }
+
+
+    .feature-cards {
+        grid-template-columns: 1fr;
+
+        gap: 14px;
+    }
+
+
+    .feature-card {
+        min-height: auto;
+
+        padding: 20px;
+    }
+
+
+    .range-grid {
+        grid-template-columns: 1fr;
+    }
+
+
+    .bmi-card {
+        padding: 23px 18px;
+
+        border-radius: 22px;
+    }
+
+
+    .calculator-icon {
+        width: 52px;
+
+        height: 52px;
+
+        font-size: 21px;
+    }
+
+
+    .calculator-header h2 {
+        font-size: 21px;
+    }
+
+
+    .calculator-header p {
+        font-size: 13px;
+    }
+
+
+    .bmi-value {
+        font-size: 45px;
+    }
+
+
+    .bmi-result {
+        padding: 22px 16px;
+    }
+
+
+    .ai-advice {
+        padding: 20px 16px;
+    }
+
+}

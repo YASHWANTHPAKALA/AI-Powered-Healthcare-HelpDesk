@@ -1,0 +1,12 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+healthcare.db
+*.db
+uploads/*
+!uploads/.gitkeep
+.pytest_cache/

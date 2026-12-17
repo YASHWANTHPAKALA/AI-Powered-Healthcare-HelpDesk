@@ -1,0 +1,288 @@
+{% extends "base.html" %}
+
+{% block title %}
+My Profile | HealthPredict AI
+{% endblock %}
+
+{% block css %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/profile.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="profile-page">
+
+    <!-- ==============================
+         PAGE HEADER
+    =============================== -->
+
+    <div class="profile-header">
+
+        <h1>
+            <i class="fa-solid fa-user"></i>
+            My Profile
+        </h1>
+
+        <p>
+            Manage your personal and health information.
+        </p>
+
+    </div>
+
+
+    <!-- ==============================
+         PROFILE CARD
+    =============================== -->
+
+    <div class="profile-card">
+
+        <!-- Profile Image -->
+
+        <div class="profile-image">
+
+            <img
+                src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png"
+                alt="Profile"
+            >
+
+        </div>
+
+
+        <!-- Basic Information -->
+
+        <div class="profile-details">
+
+            <h2>
+                {{ user["fullname"] }}
+            </h2>
+
+            <p>
+                <i class="fa-solid fa-envelope"></i>
+                {{ user["email"] }}
+            </p>
+
+            <p>
+                <i class="fa-solid fa-user-tag"></i>
+
+                {% if user["role"] == "doctor" %}
+                    Doctor
+                {% else %}
+                    Patient
+                {% endif %}
+
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- ==============================
+         PERSONAL INFORMATION
+    =============================== -->
+
+    <div class="profile-section">
+
+        <div class="section-header">
+
+            <h2>
+                <i class="fa-solid fa-user"></i>
+                Personal Information
+            </h2>
+
+            <a
+                href="{{ url_for('edit_profile') }}"
+                class="btn-primary-custom"
+            >
+
+                <i class="fa-solid fa-pen"></i>
+                Edit Profile
+
+            </a>
+
+        </div>
+
+
+        <div class="info-grid">
+
+            <!-- Phone -->
+
+            <div class="info-item">
+
+                <span>
+                    <i class="fa-solid fa-phone"></i>
+                    Phone Number
+                </span>
+
+                <strong>
+
+                    {% if patient_profile["phone"] %}
+                        {{ patient_profile["phone"] }}
+                    {% else %}
+                        Not added
+                    {% endif %}
+
+                </strong>
+
+            </div>
+
+
+            <!-- Date of Birth -->
+
+            <div class="info-item">
+
+                <span>
+                    <i class="fa-solid fa-calendar"></i>
+                    Date of Birth
+                </span>
+
+                <strong>
+
+                    {% if patient_profile["date_of_birth"] %}
+                        {{ patient_profile["date_of_birth"] }}
+                    {% else %}
+                        Not added
+                    {% endif %}
+
+                </strong>
+
+            </div>
+
+
+            <!-- Gender -->
+
+            <div class="info-item">
+
+                <span>
+                    <i class="fa-solid fa-venus-mars"></i>
+                    Gender
+                </span>
+
+                <strong>
+
+                    {% if patient_profile["gender"] %}
+                        {{ patient_profile["gender"] }}
+                    {% else %}
+                        Not added
+                    {% endif %}
+
+                </strong>
+
+            </div>
+
+
+            <!-- Address -->
+
+            <div class="info-item">
+
+                <span>
+                    <i class="fa-solid fa-location-dot"></i>
+                    Address
+                </span>
+
+                <strong>
+
+                    {% if patient_profile["address"] %}
+                        {{ patient_profile["address"] }}
+                    {% else %}
+                        Not added
+                    {% endif %}
+
+                </strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ==============================
+         HEALTH INFORMATION
+    =============================== -->
+
+    <div class="profile-section">
+
+        <div class="section-header">
+
+            <h2>
+                <i class="fa-solid fa-heart-pulse"></i>
+                Health Information
+            </h2>
+
+        </div>
+
+
+        <div class="info-grid">
+
+            <!-- Blood Group ONLY -->
+
+            <div class="info-item">
+
+                <span>
+                    <i class="fa-solid fa-droplet"></i>
+                    Blood Group
+                </span>
+
+                <strong>
+
+                    {% if patient_profile["blood_group"] %}
+                        {{ patient_profile["blood_group"] }}
+                    {% else %}
+                        Not added
+                    {% endif %}
+
+                </strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ==============================
+         EMERGENCY INFORMATION
+    =============================== -->
+
+    <div class="profile-section">
+
+        <div class="section-header">
+
+            <h2>
+                <i class="fa-solid fa-phone-volume"></i>
+                Emergency Contact
+            </h2>
+
+        </div>
+
+
+        <div class="info-grid">
+
+            <div class="info-item">
+
+                <span>
+                    <i class="fa-solid fa-phone"></i>
+                    Emergency Contact Number
+                </span>
+
+                <strong>
+
+                    {% if patient_profile["emergency_contact"] %}
+                        {{ patient_profile["emergency_contact"] }}
+                    {% else %}
+                        Not added
+                    {% endif %}
+
+                </strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

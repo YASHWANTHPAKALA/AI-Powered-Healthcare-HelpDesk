@@ -1,0 +1,996 @@
+{% extends "base.html" %}
+
+{% block title %}
+My Patients | AI HealthCare HelpDesk
+{% endblock %}
+
+{% block content %}
+
+<style>
+
+/* =====================================================
+   DOCTOR PATIENTS PAGE
+===================================================== */
+
+.doctor-page {
+    min-height: calc(100vh - 80px);
+    background: #f4f7fb;
+    padding: 35px 0 60px;
+}
+
+/* =====================================================
+   HERO
+===================================================== */
+
+.doctor-hero {
+    background: linear-gradient(
+        135deg,
+        #087f8c 0%,
+        #0ea5c9 50%,
+        #1687e8 100%
+    );
+
+    border-radius: 24px;
+    padding: 34px 36px;
+    color: white;
+
+    box-shadow: 0 15px 40px rgba(8, 127, 140, 0.20);
+
+    margin-bottom: 30px;
+}
+
+.doctor-portal-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    background: rgba(255,255,255,0.95);
+    color: #087f8c;
+
+    padding: 8px 15px;
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    margin-bottom: 15px;
+}
+
+.doctor-hero h1 {
+    font-size: 34px;
+    font-weight: 800;
+    margin: 0;
+}
+
+.doctor-hero p {
+    margin: 8px 0 0;
+    font-size: 16px;
+    opacity: 0.92;
+}
+
+.dashboard-btn {
+    background: white;
+    color: #172033;
+
+    border: none;
+    border-radius: 9px;
+
+    padding: 11px 18px;
+
+    font-weight: 600;
+    text-decoration: none;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    transition: 0.2s;
+}
+
+.dashboard-btn:hover {
+    color: #087f8c;
+    transform: translateY(-1px);
+}
+
+/* =====================================================
+   STATISTICS
+===================================================== */
+
+.stat-card {
+    background: white;
+
+    border-radius: 18px;
+
+    padding: 22px;
+
+    border: 1px solid #e7edf5;
+
+    box-shadow: 0 8px 25px rgba(15, 23, 42, 0.06);
+
+    height: 100%;
+}
+
+.stat-icon {
+    width: 48px;
+    height: 48px;
+
+    border-radius: 13px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 20px;
+
+    margin-bottom: 12px;
+}
+
+.stat-number {
+    font-size: 27px;
+    font-weight: 800;
+    color: #172033;
+}
+
+.stat-label {
+    color: #64748b;
+    font-size: 14px;
+    margin-top: 2px;
+}
+
+/* =====================================================
+   DIRECTORY HEADER
+===================================================== */
+
+.directory-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin: 35px 0 18px;
+}
+
+.directory-header h2 {
+    font-size: 25px;
+    font-weight: 800;
+
+    margin: 0;
+    color: #172033;
+}
+
+.directory-header p {
+    margin: 5px 0 0;
+    color: #64748b;
+}
+
+.patient-count {
+    background: #dbeafe;
+    color: #1464d2;
+
+    padding: 8px 14px;
+
+    border-radius: 9px;
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* =====================================================
+   PATIENT CARD
+===================================================== */
+
+.patient-card {
+    background: white;
+
+    border: 1px solid #e5ebf3;
+
+    border-radius: 20px;
+
+    padding: 24px;
+
+    height: 100%;
+
+    box-shadow: 0 8px 25px rgba(15, 23, 42, 0.06);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.patient-card:hover {
+    transform: translateY(-3px);
+
+    box-shadow: 0 14px 35px rgba(15, 23, 42, 0.10);
+}
+
+/* =====================================================
+   PATIENT HEADER
+===================================================== */
+
+.patient-header {
+    display: flex;
+    align-items: center;
+
+    gap: 14px;
+
+    margin-bottom: 18px;
+}
+
+.patient-avatar {
+    width: 58px;
+    height: 58px;
+
+    flex-shrink: 0;
+
+    border-radius: 16px;
+
+    background: #e0f2fe;
+
+    color: #0284c7;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 25px;
+}
+
+.patient-name {
+    font-size: 20px;
+    font-weight: 800;
+
+    color: #172033;
+
+    margin: 0;
+}
+
+.patient-email {
+    color: #64748b;
+
+    font-size: 14px;
+
+    margin-top: 4px;
+}
+
+/* =====================================================
+   APPOINTMENT SECTION
+===================================================== */
+
+.appointment-section {
+    margin-top: 18px;
+}
+
+.appointment-title {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    font-size: 14px;
+
+    font-weight: 800;
+
+    color: #172033;
+
+    margin-bottom: 10px;
+}
+
+.appointment-box {
+    background: #f8fafc;
+
+    border: 1px solid #e7edf5;
+
+    border-radius: 13px;
+
+    padding: 13px 14px;
+
+    margin-bottom: 9px;
+}
+
+.appointment-top {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 10px;
+}
+
+.appointment-time {
+    color: #087f8c;
+
+    font-weight: 800;
+
+    font-size: 14px;
+}
+
+.appointment-reason {
+    color: #475569;
+
+    font-size: 13px;
+
+    line-height: 1.5;
+
+    margin-top: 7px;
+}
+
+.appointment-reason strong {
+    color: #334155;
+}
+
+.status-badge {
+    display: inline-block;
+
+    padding: 5px 9px;
+
+    border-radius: 20px;
+
+    font-size: 11px;
+
+    font-weight: 700;
+}
+
+/* Status colors */
+
+.status-pending {
+    background: #fff7ed;
+    color: #c2410c;
+}
+
+.status-confirmed {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.status-cancelled {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.status-default {
+    background: #e2e8f0;
+    color: #475569;
+}
+
+/* =====================================================
+   NO APPOINTMENT
+===================================================== */
+
+.no-appointment {
+    padding: 13px;
+
+    background: #f8fafc;
+
+    border: 1px dashed #d7dee8;
+
+    border-radius: 12px;
+
+    color: #94a3b8;
+
+    font-size: 13px;
+
+    text-align: center;
+}
+
+/* =====================================================
+   VIEW PATIENT BUTTON
+===================================================== */
+
+.view-patient-btn {
+    width: 100%;
+
+    margin-top: 18px;
+
+    padding: 12px;
+
+    border-radius: 11px;
+
+    background: #1677f2;
+
+    color: white;
+
+    text-decoration: none;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 8px;
+
+    font-weight: 700;
+
+    transition: 0.2s;
+}
+
+.view-patient-btn:hover {
+    background: #1266d3;
+
+    color: white;
+
+    transform: translateY(-1px);
+}
+
+/* =====================================================
+   EMPTY STATE
+===================================================== */
+
+.empty-state {
+    background: white;
+
+    border: 1px dashed #cbd5e1;
+
+    border-radius: 20px;
+
+    padding: 60px 20px;
+
+    text-align: center;
+
+    color: #64748b;
+}
+
+.empty-state i {
+    font-size: 45px;
+
+    color: #94a3b8;
+
+    margin-bottom: 15px;
+}
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 768px) {
+
+    .doctor-hero {
+        padding: 25px;
+    }
+
+    .doctor-hero h1 {
+        font-size: 27px;
+    }
+
+    .dashboard-btn {
+        margin-top: 20px;
+    }
+
+    .directory-header {
+        align-items: flex-start;
+
+        flex-direction: column;
+
+        gap: 12px;
+    }
+
+}
+
+</style>
+
+
+<div class="doctor-page">
+
+<div class="container">
+
+
+    <!-- =================================================
+         HERO
+    ================================================== -->
+
+    <div class="doctor-hero">
+
+        <div class="d-flex justify-content-between align-items-center flex-wrap">
+
+            <div>
+
+                <div class="doctor-portal-badge">
+
+                    <i class="fa-solid fa-user-doctor"></i>
+
+                    DOCTOR PORTAL
+
+                </div>
+
+                <h1>
+                    My Patients
+                </h1>
+
+                <p>
+                    View and manage patients who have appointments with you.
+                </p>
+
+            </div>
+
+
+            <a
+                href="{{ url_for('doctor_dashboard') }}"
+                class="dashboard-btn"
+            >
+
+                <i class="fa-solid fa-arrow-left"></i>
+
+                Dashboard
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         STATISTICS
+    ================================================== -->
+
+    <div class="row g-4">
+
+
+        <!-- TOTAL PATIENTS -->
+
+        <div class="col-md-6 col-xl-3">
+
+            <div class="stat-card">
+
+                <div
+                    class="stat-icon"
+                    style="background:#e0f2fe;color:#0284c7;"
+                >
+
+                    <i class="fa-solid fa-users"></i>
+
+                </div>
+
+                <div class="stat-number">
+                    {{ patients|length }}
+                </div>
+
+                <div class="stat-label">
+                    Total Patients
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- TODAY -->
+
+        <div class="col-md-6 col-xl-3">
+
+            <div class="stat-card">
+
+                <div
+                    class="stat-icon"
+                    style="background:#dcfce7;color:#15803d;"
+                >
+
+                    <i class="fa-solid fa-calendar-day"></i>
+
+                </div>
+
+                <div class="stat-number">
+                    {{ today_appointments }}
+                </div>
+
+                <div class="stat-label">
+                    Today's Appointments
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- TOMORROW -->
+
+        <div class="col-md-6 col-xl-3">
+
+            <div class="stat-card">
+
+                <div
+                    class="stat-icon"
+                    style="background:#dbeafe;color:#2563eb;"
+                >
+
+                    <i class="fa-solid fa-calendar-plus"></i>
+
+                </div>
+
+                <div class="stat-number">
+                    {{ tomorrow_appointments }}
+                </div>
+
+                <div class="stat-label">
+                    Tomorrow's Appointments
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- PENDING -->
+
+        <div class="col-md-6 col-xl-3">
+
+            <div class="stat-card">
+
+                <div
+                    class="stat-icon"
+                    style="background:#fff7ed;color:#ea580c;"
+                >
+
+                    <i class="fa-solid fa-clock"></i>
+
+                </div>
+
+                <div class="stat-number">
+                    {{ pending_appointments }}
+                </div>
+
+                <div class="stat-label">
+                    Pending Requests
+                </div>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- =================================================
+         DIRECTORY HEADER
+    ================================================== -->
+
+    <div class="directory-header">
+
+        <div>
+
+            <h2>
+                Patient Directory
+            </h2>
+
+            <p>
+                Today's and tomorrow's appointment schedule
+            </p>
+
+        </div>
+
+
+        <div class="patient-count">
+
+            <i class="fa-solid fa-users me-1"></i>
+
+            {{ patients|length }} Patients
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         PATIENT LIST
+    ================================================== -->
+
+    {% if patients %}
+
+    <div class="row g-4">
+
+        {% for patient in patients %}
+
+        <div class="col-lg-6 col-xl-4">
+
+            <div class="patient-card">
+
+
+                <!-- PATIENT INFORMATION -->
+
+                <div class="patient-header">
+
+                    <div class="patient-avatar">
+
+                        <i class="fa-solid fa-user"></i>
+
+                    </div>
+
+
+                    <div>
+
+                        <h3 class="patient-name">
+                            {{ patient["patient_name"] }}
+                        </h3>
+
+                        <div class="patient-email">
+
+                            <i class="fa-solid fa-envelope me-1"></i>
+
+                            {{ patient["patient_email"] }}
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PATIENT ID -->
+
+                <div
+                    style="
+                    color:#94a3b8;
+                    font-size:12px;
+                    margin-bottom:15px;
+                    "
+                >
+
+                    <i class="fa-solid fa-id-card me-1"></i>
+
+                    Patient ID: #{{ patient["patient_id"] }}
+
+                </div>
+
+
+                <!-- =====================================
+                     TODAY'S APPOINTMENTS
+                ====================================== -->
+
+                <div class="appointment-section">
+
+                    <div class="appointment-title">
+
+                        <i
+                            class="fa-solid fa-calendar-day"
+                            style="color:#15803d;"
+                        ></i>
+
+                        Today
+
+                        <span
+                            style="
+                            margin-left:auto;
+                            font-size:11px;
+                            color:#94a3b8;
+                            font-weight:600;
+                            "
+                        >
+                            {{ today_display }}
+                        </span>
+
+                    </div>
+
+
+                    {% set patient_data =
+                        patient_appointments.get(
+                            patient["patient_id"],
+                            {"today": [], "tomorrow": []}
+                        )
+                    %}
+
+
+                    {% if patient_data["today"] %}
+
+                        {% for appointment in patient_data["today"] %}
+
+                        <div class="appointment-box">
+
+                            <div class="appointment-top">
+
+                                <div class="appointment-time">
+
+                                    <i class="fa-solid fa-clock me-1"></i>
+
+                                    {{ appointment["appointment_time"] }}
+
+                                </div>
+
+
+                                {% if appointment["status"] == "Pending" %}
+
+                                    <span class="status-badge status-pending">
+                                        Pending
+                                    </span>
+
+                                {% elif appointment["status"] == "Confirmed" %}
+
+                                    <span class="status-badge status-confirmed">
+                                        Confirmed
+                                    </span>
+
+                                {% elif appointment["status"] == "Cancelled" %}
+
+                                    <span class="status-badge status-cancelled">
+                                        Cancelled
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="status-badge status-default">
+                                        {{ appointment["status"] }}
+                                    </span>
+
+                                {% endif %}
+
+                            </div>
+
+
+                            <div class="appointment-reason">
+
+                                <strong>
+                                    Reason:
+                                </strong>
+
+                                {{ appointment["reason"] }}
+
+                            </div>
+
+                        </div>
+
+                        {% endfor %}
+
+                    {% else %}
+
+                        <div class="no-appointment">
+
+                            <i class="fa-regular fa-calendar-xmark me-1"></i>
+
+                            No appointment scheduled today.
+
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- =====================================
+                     TOMORROW'S APPOINTMENTS
+                ====================================== -->
+
+                <div class="appointment-section">
+
+                    <div class="appointment-title">
+
+                        <i
+                            class="fa-solid fa-calendar-plus"
+                            style="color:#2563eb;"
+                        ></i>
+
+                        Tomorrow
+
+                        <span
+                            style="
+                            margin-left:auto;
+                            font-size:11px;
+                            color:#94a3b8;
+                            font-weight:600;
+                            "
+                        >
+                            {{ tomorrow_display }}
+                        </span>
+
+                    </div>
+
+
+                    {% if patient_data["tomorrow"] %}
+
+                        {% for appointment in patient_data["tomorrow"] %}
+
+                        <div class="appointment-box">
+
+                            <div class="appointment-top">
+
+                                <div class="appointment-time">
+
+                                    <i class="fa-solid fa-clock me-1"></i>
+
+                                    {{ appointment["appointment_time"] }}
+
+                                </div>
+
+
+                                {% if appointment["status"] == "Pending" %}
+
+                                    <span class="status-badge status-pending">
+                                        Pending
+                                    </span>
+
+                                {% elif appointment["status"] == "Confirmed" %}
+
+                                    <span class="status-badge status-confirmed">
+                                        Confirmed
+                                    </span>
+
+                                {% elif appointment["status"] == "Cancelled" %}
+
+                                    <span class="status-badge status-cancelled">
+                                        Cancelled
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="status-badge status-default">
+                                        {{ appointment["status"] }}
+                                    </span>
+
+                                {% endif %}
+
+                            </div>
+
+
+                            <div class="appointment-reason">
+
+                                <strong>
+                                    Reason:
+                                </strong>
+
+                                {{ appointment["reason"] }}
+
+                            </div>
+
+                        </div>
+
+                        {% endfor %}
+
+                    {% else %}
+
+                        <div class="no-appointment">
+
+                            <i class="fa-regular fa-calendar-xmark me-1"></i>
+
+                            No appointment scheduled tomorrow.
+
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- =====================================
+                     VIEW PATIENT DETAILS
+                ====================================== -->
+
+                
+
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    {% else %}
+
+
+    <!-- =================================================
+         EMPTY STATE
+    ================================================== -->
+
+    <div class="empty-state">
+
+        <i class="fa-solid fa-user-group d-block"></i>
+
+        <h4 class="fw-bold text-dark">
+            No Patients Yet
+        </h4>
+
+        <p class="mb-0">
+            Patients will appear here after they book an appointment with you.
+        </p>
+
+    </div>
+
+    {% endif %}
+
+
+</div>
+
+</div>
+
+{% endblock %}

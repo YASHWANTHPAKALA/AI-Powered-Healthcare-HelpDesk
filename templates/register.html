@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register | AI HealthCare HelpDesk</title>
+
+    <!-- Google Font -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    >
+
+    <!-- CSS -->
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/login.css') }}"
+    >
+
+    <style>
+
+        .account-type-box {
+            margin-bottom: 20px;
+        }
+
+        .account-type-label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #222;
+        }
+
+        .account-type-options {
+            display: flex;
+            gap: 12px;
+        }
+
+        .account-option {
+            flex: 1;
+            border: 2px solid #d8e2f0;
+            border-radius: 12px;
+            padding: 14px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.2s;
+            background: white;
+        }
+
+        .account-option:hover {
+            border-color: #1677ff;
+        }
+
+        .account-option input {
+            margin-right: 6px;
+        }
+
+        .doctor-details {
+            display: none;
+            margin-top: 10px;
+            margin-bottom: 20px;
+        }
+
+        .doctor-details-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #222;
+        }
+
+        .doctor-note {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .input-box textarea {
+            width: 100%;
+            border: none;
+            outline: none;
+            resize: vertical;
+            font-family: inherit;
+            font-size: 15px;
+            padding: 5px 0;
+            background: transparent;
+        }
+
+        .input-box select {
+            width: 100%;
+            border: none;
+            outline: none;
+            background: transparent;
+            font-family: inherit;
+            font-size: 15px;
+            color: #666;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <div class="login-card">
+
+            <!-- Logo -->
+
+            <div class="logo">
+
+                <i class="fa-solid fa-heart-pulse"></i>
+
+                <h2>AI HealthCare HelpDesk</h2>
+
+                <p>AI-Powered Healthcare HelpDesk</p>
+
+            </div>
+
+            <!-- Heading -->
+
+            <h1>Create Your Account</h1>
+
+            <!-- Register Form -->
+
+            <form action="/register" method="POST">
+
+                <!-- Full Name -->
+
+                <div class="input-box">
+
+                    <i class="fa-solid fa-user"></i>
+
+                    <input
+                        type="text"
+                        name="fullname"
+                        placeholder="Full Name"
+                        required
+                    >
+
+                </div>
+
+                <!-- Email -->
+
+                <div class="input-box">
+
+                    <i class="fa-solid fa-envelope"></i>
+
+                    <input
+                        type="email"
+                        name="email"
+                        placeholder="Email Address"
+                        required
+                    >
+
+                </div>
+
+                <!-- Password -->
+
+                <div class="input-box">
+
+                    <i class="fa-solid fa-lock"></i>
+
+                    <input
+                        type="password"
+                        name="password"
+                        placeholder="Password"
+                        required
+                    >
+
+                </div>
+
+                <!-- Confirm Password -->
+
+                <div class="input-box">
+
+                    <i class="fa-solid fa-lock"></i>
+
+                    <input
+                        type="password"
+                        name="confirm_password"
+                        placeholder="Confirm Password"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- ============================== -->
+                <!-- ACCOUNT TYPE -->
+                <!-- ============================== -->
+
+                <div class="account-type-box">
+
+                    <label class="account-type-label">
+
+                        <i class="fa-solid fa-user-tag"></i>
+
+                        Account Type
+
+                    </label>
+
+                    <div class="account-type-options">
+
+                        <label class="account-option">
+
+                            <input
+                                type="radio"
+                                name="role"
+                                value="patient"
+                                checked
+                                onchange="toggleDoctorDetails()"
+                            >
+
+                            <i class="fa-solid fa-user"></i>
+
+                            Patient
+
+                        </label>
+
+                        <label class="account-option">
+
+                            <input
+                                type="radio"
+                                name="role"
+                                value="doctor"
+                                onchange="toggleDoctorDetails()"
+                            >
+
+                            <i class="fa-solid fa-user-doctor"></i>
+
+                            Doctor
+
+                        </label>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ============================== -->
+                <!-- DOCTOR DETAILS -->
+                <!-- ============================== -->
+
+                <div
+                    class="doctor-details"
+                    id="doctorDetails"
+                >
+
+                    <div class="doctor-details-title">
+
+                        <i class="fa-solid fa-user-doctor"></i>
+
+                        Doctor Professional Details
+
+                    </div>
+
+                    <p class="doctor-note">
+
+                        Please provide your professional information.
+
+                    </p>
+
+
+                    <!-- Specialization -->
+
+                    <div class="input-box">
+
+                        <i class="fa-solid fa-stethoscope"></i>
+
+                        <input
+                            type="text"
+                            name="specialization"
+                            id="specialization"
+                            placeholder="Specialization"
+                        >
+
+                    </div>
+
+
+                    <!-- Qualification -->
+
+                    <div class="input-box">
+
+                        <i class="fa-solid fa-graduation-cap"></i>
+
+                        <input
+                            type="text"
+                            name="qualification"
+                            id="qualification"
+                            placeholder="Qualification (e.g. MBBS, MD)"
+                        >
+
+                    </div>
+
+
+                    <!-- Experience -->
+
+                    <div class="input-box">
+
+                        <i class="fa-solid fa-briefcase"></i>
+
+                        <input
+                            type="number"
+                            name="experience"
+                            id="experience"
+                            placeholder="Years of Experience"
+                            min="0"
+                            max="70"
+                        >
+
+                    </div>
+
+
+                    <!-- Hospital -->
+
+                    <div class="input-box">
+
+                        <i class="fa-solid fa-hospital"></i>
+
+                        <input
+                            type="text"
+                            name="hospital"
+                            id="hospital"
+                            placeholder="Hospital / Clinic Name"
+                        >
+
+                    </div>
+
+
+                    <!-- Phone -->
+
+                    <div class="input-box">
+
+                        <i class="fa-solid fa-phone"></i>
+
+                        <input
+                            type="tel"
+                            name="phone"
+                            id="phone"
+                            placeholder="Phone Number"
+                        >
+
+                    </div>
+
+
+                    <!-- Bio -->
+
+                    <div class="input-box">
+
+                        <i class="fa-solid fa-circle-info"></i>
+
+                        <textarea
+                            name="bio"
+                            id="bio"
+                            rows="3"
+                            placeholder="Short professional bio"
+                        ></textarea>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Create Account Button -->
+
+                <button type="submit">
+
+                    <i class="fa-solid fa-user-plus"></i>
+
+                    Create Account
+
+                </button>
+
+            </form>
+
+
+            <!-- Login Link -->
+
+            <div class="bottom-text">
+
+                Already have an account?
+
+                <a href="/login">
+                    Sign In
+                </a>
+
+            </div>
+
+
+            <!-- Home Link -->
+
+            <div class="home-link">
+
+                <a href="/">
+
+                    <i class="fa-solid fa-house"></i>
+
+                    Back to Home
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ============================== -->
+    <!-- JAVASCRIPT -->
+    <!-- ============================== -->
+
+    <script>
+
+        function toggleDoctorDetails() {
+
+            const doctorDetails =
+                document.getElementById("doctorDetails");
+
+            const doctorRadio =
+                document.querySelector(
+                    'input[name="role"][value="doctor"]'
+                );
+
+            const doctorFields = [
+                document.getElementById("specialization"),
+                document.getElementById("qualification"),
+                document.getElementById("experience"),
+                document.getElementById("hospital"),
+                document.getElementById("phone"),
+                document.getElementById("bio")
+            ];
+
+            if (doctorRadio.checked) {
+
+                doctorDetails.style.display = "block";
+
+                document.getElementById("specialization").required = true;
+                document.getElementById("qualification").required = true;
+                document.getElementById("experience").required = true;
+                document.getElementById("hospital").required = true;
+
+            } else {
+
+                doctorDetails.style.display = "none";
+
+                doctorFields.forEach(function(field) {
+                    field.required = false;
+                    field.value = "";
+                });
+
+            }
+
+        }
+
+    </script>
+
+</body>
+
+</html>

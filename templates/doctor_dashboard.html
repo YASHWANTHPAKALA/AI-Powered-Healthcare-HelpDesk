@@ -1,0 +1,625 @@
+{% extends "base.html" %}
+
+{% block title %}
+Doctor Dashboard | AI HealthCare HelpDesk
+{% endblock %}
+
+
+{% block content %}
+
+<style>
+
+    /* =====================================================
+       DOCTOR DASHBOARD
+    ===================================================== */
+
+    .doctor-dashboard {
+        min-height: calc(100vh - 80px);
+        background:
+            linear-gradient(
+                135deg,
+                #f8fbff 0%,
+                #eef6ff 50%,
+                #f8fbff 100%
+            );
+
+        padding: 45px 0 70px;
+    }
+
+
+    /* =====================================================
+       HERO
+    ===================================================== */
+
+    .doctor-hero {
+        background: #ffffff;
+
+        border: 1px solid #e7eef7;
+
+        border-radius: 24px;
+
+        padding: 38px;
+
+        box-shadow:
+            0 10px 35px rgba(15, 23, 42, 0.07);
+
+        position: relative;
+
+        overflow: hidden;
+    }
+
+
+    .doctor-hero::after {
+        content: "";
+
+        position: absolute;
+
+        width: 220px;
+        height: 220px;
+
+        right: -80px;
+        top: -100px;
+
+        background: rgba(13, 110, 253, 0.07);
+
+        border-radius: 50%;
+    }
+
+
+    .doctor-badge {
+        display: inline-flex;
+
+        align-items: center;
+
+        gap: 8px;
+
+        background: #e8f7ef;
+
+        color: #198754;
+
+        padding: 8px 14px;
+
+        border-radius: 999px;
+
+        font-size: 13px;
+
+        font-weight: 700;
+
+        letter-spacing: 0.3px;
+
+        margin-bottom: 15px;
+    }
+
+
+    .doctor-hero h1 {
+        font-size: 36px;
+
+        font-weight: 800;
+
+        color: #172033;
+
+        margin-bottom: 8px;
+    }
+
+
+    .doctor-hero p {
+        font-size: 16px;
+
+        color: #64748b;
+
+        margin-bottom: 0;
+    }
+
+
+    /* =====================================================
+       MAIN CARDS
+    ===================================================== */
+
+    .doctor-action-card {
+
+        background: #ffffff;
+
+        border: 1px solid #e7eef7;
+
+        border-radius: 22px;
+
+        padding: 30px;
+
+        height: 100%;
+
+        box-shadow:
+            0 8px 25px rgba(15, 23, 42, 0.06);
+
+        transition:
+            transform 0.25s ease,
+            box-shadow 0.25s ease;
+
+        position: relative;
+
+        overflow: hidden;
+    }
+
+
+    .doctor-action-card:hover {
+
+        transform: translateY(-5px);
+
+        box-shadow:
+            0 15px 35px rgba(15, 23, 42, 0.10);
+    }
+
+
+    .doctor-action-icon {
+
+        width: 65px;
+
+        height: 65px;
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        border-radius: 18px;
+
+        font-size: 27px;
+
+        margin-bottom: 22px;
+    }
+
+
+    .appointment-icon {
+
+        background: #e8f7ef;
+
+        color: #198754;
+    }
+
+
+    .patient-icon {
+
+        background: #e8f0ff;
+
+        color: #0d6efd;
+    }
+
+
+    .doctor-action-card h3 {
+
+        font-size: 22px;
+
+        font-weight: 750;
+
+        color: #172033;
+
+        margin-bottom: 10px;
+    }
+
+
+    .doctor-action-card p {
+
+        color: #64748b;
+
+        font-size: 15px;
+
+        line-height: 1.6;
+
+        margin-bottom: 22px;
+    }
+
+
+    .doctor-action-button {
+
+        border-radius: 10px;
+
+        padding: 10px 18px;
+
+        font-weight: 600;
+    }
+
+
+    /* =====================================================
+       STATISTICS SECTION
+    ===================================================== */
+
+    .statistics-title {
+
+        font-size: 22px;
+
+        font-weight: 800;
+
+        color: #172033;
+
+        margin-bottom: 18px;
+    }
+
+
+    .stat-card {
+
+        background: #ffffff;
+
+        border: 1px solid #e7eef7;
+
+        border-radius: 18px;
+
+        padding: 24px;
+
+        box-shadow:
+            0 7px 22px rgba(15, 23, 42, 0.05);
+
+        height: 100%;
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 18px;
+    }
+
+
+    .stat-icon {
+
+        width: 55px;
+
+        height: 55px;
+
+        min-width: 55px;
+
+        border-radius: 15px;
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        font-size: 22px;
+    }
+
+
+    .pending-stat {
+
+        background: #fff4df;
+
+        color: #f59e0b;
+    }
+
+
+    .confirmed-stat {
+
+        background: #e8f7ef;
+
+        color: #198754;
+    }
+
+
+    .patients-stat {
+
+        background: #e8f0ff;
+
+        color: #0d6efd;
+    }
+
+
+    .stat-label {
+
+        color: #64748b;
+
+        font-size: 14px;
+
+        font-weight: 600;
+
+        margin-bottom: 3px;
+    }
+
+
+    .stat-number {
+
+        color: #172033;
+
+        font-size: 30px;
+
+        font-weight: 800;
+
+        line-height: 1;
+    }
+
+
+    /* =====================================================
+       MOBILE
+    ===================================================== */
+
+    @media (max-width: 768px) {
+
+        .doctor-dashboard {
+
+            padding: 25px 0 50px;
+        }
+
+
+        .doctor-hero {
+
+            padding: 25px;
+        }
+
+
+        .doctor-hero h1 {
+
+            font-size: 28px;
+        }
+
+
+        .doctor-action-card {
+
+            padding: 25px;
+        }
+
+
+        .stat-card {
+
+            padding: 20px;
+        }
+
+    }
+
+</style>
+
+
+<div class="doctor-dashboard">
+
+    <div class="container">
+
+
+        <!-- =================================================
+             HERO SECTION
+        ================================================= -->
+
+        <div class="doctor-hero mb-5">
+
+            <div class="doctor-badge">
+
+                <i class="fa-solid fa-user-doctor"></i>
+
+                DOCTOR PORTAL
+
+            </div>
+
+
+            <h1>
+                Welcome,{{ fullname }}
+            </h1>
+
+
+            <p>
+                Manage your appointments and patients from your
+                professional healthcare workspace.
+            </p>
+
+        </div>
+
+
+
+        <!-- =================================================
+             MAIN ACTIONS
+        ================================================= -->
+
+        <div class="row g-4 mb-5">
+
+
+            <!-- =============================================
+                 APPOINTMENTS
+            ============================================== -->
+
+            <div class="col-lg-6">
+
+                <div class="doctor-action-card">
+
+                    <div class="doctor-action-icon appointment-icon">
+
+                        <i class="fa-solid fa-calendar-check"></i>
+
+                    </div>
+
+
+                    <h3>
+                        Appointment Requests
+                    </h3>
+
+
+                    <p>
+                        Review appointment requests submitted by
+                        your patients and manage their consultation
+                        status.
+                    </p>
+
+
+                    <a
+                        href="{{ url_for('doctor_appointments') }}"
+                        class="btn btn-success doctor-action-button"
+                    >
+
+                        <i class="fa-solid fa-calendar-check me-2"></i>
+
+                        View Requests
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =============================================
+                 PATIENTS
+            ============================================== -->
+
+            <div class="col-lg-6">
+
+                <div class="doctor-action-card">
+
+                    <div class="doctor-action-icon patient-icon">
+
+                        <i class="fa-solid fa-users"></i>
+
+                    </div>
+
+
+                    <h3>
+                        My Patients
+                    </h3>
+
+
+                    <p>
+                        View patients who have appointments with
+                        you and access their consultation history.
+                    </p>
+
+
+                    <a
+                        href="{{ url_for('doctor_patients') }}"
+                        class="btn btn-primary doctor-action-button"
+                    >
+
+                        <i class="fa-solid fa-users me-2"></i>
+
+                        View Patients
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- =================================================
+             STATISTICS
+        ================================================= -->
+
+        <div class="mb-3">
+
+            <h2 class="statistics-title">
+
+                <i class="fa-solid fa-chart-simple me-2"></i>
+
+                Statistics
+
+            </h2>
+
+        </div>
+
+
+        <div class="row g-4">
+
+
+            <!-- =============================================
+                 PENDING
+            ============================================== -->
+
+            <div class="col-md-4">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon pending-stat">
+
+                        <i class="fa-solid fa-clock"></i>
+
+                    </div>
+
+
+                    <div>
+
+                        <div class="stat-label">
+                            Pending
+                        </div>
+
+                        <div class="stat-number">
+                            {{ pending_count }}
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =============================================
+                 CONFIRMED
+            ============================================== -->
+
+            <div class="col-md-4">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon confirmed-stat">
+
+                        <i class="fa-solid fa-circle-check"></i>
+
+                    </div>
+
+
+                    <div>
+
+                        <div class="stat-label">
+                            Confirmed
+                        </div>
+
+                        <div class="stat-number">
+                            {{ confirmed_count }}
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =============================================
+                 PATIENTS
+            ============================================== -->
+
+            <div class="col-md-4">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon patients-stat">
+
+                        <i class="fa-solid fa-user-group"></i>
+
+                    </div>
+
+
+                    <div>
+
+                        <div class="stat-label">
+                            Patients
+                        </div>
+
+                        <div class="stat-number">
+                            {{ patient_count }}
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+</div>
+
+{% endblock %}
