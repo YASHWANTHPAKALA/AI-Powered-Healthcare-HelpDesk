@@ -6,6 +6,8 @@ from werkzeug.utils import secure_filename
 
 import sqlite3
 
+import database
+
 import joblib
 
 import pandas as pd
